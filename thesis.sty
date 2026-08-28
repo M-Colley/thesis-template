@@ -138,8 +138,14 @@
 \newcommand{\thesissupervisor}[1]{\renewcommand{\thesis@supervisor}{#1}}
 \newcommand{\thesisdate}[1]{\renewcommand{\thesis@date}{#1}}
 
+%  The values line up in a column whose width is measured from the longest
+%  label, rather than guessed at in em. A guess is wrong as soon as somebody
+%  changes the font, and it fails silently: the label simply touches the
+%  value. A tabular would align too, but a conditional row inside a TeX
+%  alignment is a fight this page does not need to have.
+\newlength{\thesis@labelwidth}
 \newcommand{\thesis@row}[2]{%
-  \textbf{#1}\hspace{0.6em}\ignorespaces #2\par\smallskip}
+  \noindent\makebox[\thesis@labelwidth][l]{\textbf{#1}}\ignorespaces #2\par\smallskip}
 
 \newcommand{\maketitlepage}{%
   \begin{titlepage}
@@ -157,6 +163,8 @@
       for the degree of \thesis@degree \par}
     \vfill
     \begin{minipage}{0.8\textwidth}
+      \settowidth{\thesis@labelwidth}{\textbf{Second examiner}}%
+      \addtolength{\thesis@labelwidth}{1.5em}%
       \thesis@row{Submitted by}{\thesis@author\ (\thesis@matriculation)}
       \thesis@row{Examiner}{\thesis@examiner}
       \ifx\thesis@secondexaminer\empty\else
