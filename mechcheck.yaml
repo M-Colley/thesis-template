@@ -37,15 +37,18 @@ severity: {}
 
 rules:
   ABB004:
-    # Abbreviations so common in this field that expanding them would be
-    # noise. Add your own; remove the ones an outside examiner would not
-    # know, because that examiner is the reason this rule exists.
+    # Field-specific abbreviations that need no expansion *here*. Names of
+    # technologies, formats and standards are already built in -- TCP, JSON,
+    # PDF, USB, HDMI and about a hundred others -- so this list is only for
+    # the ones particular to your area.
+    #
+    # Keep it short. The outside examiner who does not know your acronyms is
+    # exactly who this rule is for, so every entry you add is a reader you
+    # have decided not to help.
     ignore:
       - HMI
       - ADAS
       - AV
-      - VR
-      - AR
 
   STY012:
     # Sentences longer than this are flagged. Raise it if you write long

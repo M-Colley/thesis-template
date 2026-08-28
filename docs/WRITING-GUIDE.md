@@ -21,6 +21,15 @@ it cannot disagree.
 It also handles the non-breaking space for you. `Figure 7` must never break
 across a line, and LaTeX only prevents that if you remember the tilde.
 
+**Sections are the exception, and the checker knows it.** `\autoref` takes the
+word from the *level* of the thing you point at, so a `\subsection` prints
+"Subsection 3.2.1" where almost everyone writes "Section 3.2.1" at every
+depth. Referring to the appendix prints "Chapter". So `Section~\ref{sec:x}`
+is a legitimate choice and nothing will complain about it — while a missing
+tilde there still will. This template sets `\subsectionautorefname` to
+"Section" in `thesis.sty`, so `\autoref` is safe for sections here too if you
+prefer it. Pick one and stay with it.
+
 **Label prefixes say what the thing is:** `fig:`, `tab:`, `sec:`, `chap:`,
 `app:`. A mismatched reference then stands out while you are reading the
 source.
