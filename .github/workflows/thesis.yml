@@ -1,0 +1,94 @@
+name: thesis
+
+# Two jobs, and they answer two different questions.
+#
+#   checks  -- is anything mechanically wrong with the source?
+#   pdf     -- does it still compile, and what does it look like right now?
+#
+# The second one matters more than it sounds. A supervisor who can download
+# the current PDF from the Actions tab never has to ask for one, and a
+# thesis that stopped compiling three weeks ago gets found in three weeks
+# rather than on the night before the deadline.
+#
+# Overleaf's GitHub sync is manual and premium, so this does not fire when
+# a student types in Overleaf. That is what the browser extension is for:
+# https://github.com/M-Colley/mechcheck
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install mechcheck
+        run: pip install "git+https://github.com/M-Colley/mechcheck"
+
+      # Bibliographic metadata barely changes, so caching the lookups keeps
+      # the reference checks close to free on repeat runs.
+      - name: Cache reference lookups
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mechcheck
+          key: mechcheck-refs-${{ hashFiles('**/*.bib') }}
+          restore-keys: mechcheck-refs-
+
+      - name: Run the checks
+        run: |
+          mechcheck check . \
+            --format github \
+            --also markdown=mechcheck-report.md
+
+      - name: Put the report in the run summary
+        if: always()
+        run: cat mechcheck-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Count what is left to write
+        if: always()
+        run: |
+          n=$(grep -ro '\\stub{' chapters frontmatter backmatter | wc -l)
+          echo "### $n stubs still to write" >> "$GITHUB_STEP_SUMMARY"
+
+      # Only meaningful on the template itself: a thesis in progress will
+      # have findings, and should. On an unmodified copy it proves the
+      # README's claim that this thing starts clean.
+      - name: The template still starts clean
+        if: github.repository == 'M-Colley/thesis-template'
+        run: python tools/verify-template.py
+
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # apt rather than a container action: some repositories cannot pull
+      # third-party actions, and this list is explicit about what the
+      # preamble in thesis.sty actually needs.
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-lang-german texlive-science \
+            lmodern latexmk
+          pdflatex --version | head -1
+
+      - name: Compile
+        run: latexmk -pdf -outdir=build -interaction=nonstopmode -file-line-error main.tex
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thesis-pdf
+          path: |
+            build/main.pdf
+            build/main.log
+          if-no-files-found: warn

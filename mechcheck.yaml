@@ -1,0 +1,62 @@
+# mechcheck configuration for this thesis
+#
+# What the rules are:        mechcheck rules
+# What one rule means:       mechcheck explain THE001
+# Silence one line:          % mechcheck: off FIG003 -- reason
+# Silence a whole file:      % mechcheck: off-file THE007 -- reason
+#
+# See frontmatter/abstract-de.tex for what a legitimate exception looks
+# like. Silencing a rule is fine. Silencing it without writing down why is
+# how a checker turns into decoration.
+
+profile: thesis
+stage: submission       # draft (nothing blocks) | submission | final (warnings become errors)
+venue: null             # set when a chapter becomes a paper: chi | assets | autoui | imwut | trf
+language: en
+fail_on: error
+
+# Your address, for the Crossref and OpenAlex polite pool. Being
+# identifiable gets you better rate limits and is the courteous thing to
+# do. It is sent to those two APIs and nowhere else.
+mailto: ''
+
+disable:
+  # ACC006 wants a tagged PDF, which a screen reader can navigate. LaTeX can
+  # produce one via \DocumentMetadata, but KOMA-Script cannot yet: scrbook
+  # answers it with "Activated tagging detected but not supported!" and then
+  # tagpdf warns on every heading in the document. Nothing a student can do
+  # about that today, so the rule is off rather than permanently red.
+  #
+  # Delete these two lines and try \DocumentMetadata again once KOMA
+  # announces tagging support. The check is worth having back.
+  - ACC006
+
+enable: []
+
+severity: {}
+
+rules:
+  ABB004:
+    # Abbreviations so common in this field that expanding them would be
+    # noise. Add your own; remove the ones an outside examiner would not
+    # know, because that examiner is the reason this rule exists.
+    ignore:
+      - HMI
+      - ADAS
+      - AV
+      - VR
+      - AR
+
+  STY012:
+    # Sentences longer than this are flagged. Raise it if you write long
+    # and write well; lower it if English is not your first language and
+    # you would rather be told.
+    max_words: 45
+
+# If you inherit a document that already has hundreds of findings, do not
+# try to fix them all before the tool becomes useful:
+#
+#     mechcheck baseline .
+#
+# That freezes today's findings and makes CI fail only on new ones, so the
+# document gets cleaner as you touch it rather than in one miserable week.

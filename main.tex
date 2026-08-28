@@ -1,0 +1,112 @@
+% =====================================================================
+%  THESIS
+% =====================================================================
+%
+%  This file is the spine of the document. It holds no prose of its own:
+%  everything you write lives in chapters/ and frontmatter/.
+%
+%  Start here:  docs/GETTING-STARTED.md
+%  Writing in Overleaf:  docs/OVERLEAF.md
+%
+% =====================================================================
+
+%  A tagged PDF -- one a screen reader can navigate -- would be better than
+%  what this produces, and LaTeX can now make one with \DocumentMetadata.
+%  KOMA-Script cannot yet: scrbook answers that with "Activated tagging
+%  detected but not supported!" and tagpdf then warns on every heading. So
+%  the check for it is switched off in mechcheck.yaml, with that reason
+%  written next to it. Try again when KOMA announces support.
+
+\documentclass[11pt,a4paper,oneside,numbers=noenddot]{scrbook}
+%  For a printed, bound copy, change `oneside` to `twoside,openright`
+%  and adjust the margins in thesis.sty as noted there.
+
+% ---------------------------------------------------------------------
+%  ONE SWITCH
+% ---------------------------------------------------------------------
+%  Comment out the next line for the version you hand in. Doing so turns
+%  every remaining \stub{...} into a compilation error, and removes the
+%  mechcheck report page from the end of the PDF.
+
+\def\thesisdraftmode{}
+
+% ---------------------------------------------------------------------
+
+\ifdefined\thesisdraftmode
+  \usepackage[draft]{thesis}
+  % The checks that can only be made while the document compiles. They
+  % print a short report as the last page. Drop `nodescription` once your
+  % figures are final, or as soon as a chapter is becoming a paper: ACM
+  % requires alt text for every figure.
+  \usepackage[report,nodescription]{mechcheck}
+\else
+  \usepackage[final]{thesis}
+  \usepackage[off]{mechcheck}
+\fi
+
+% ---------------------------------------------------------------------
+%  Who you are, and what this is
+% ---------------------------------------------------------------------
+
+\thesistitle        {A Title That Names the Contribution}
+\thesistype         {Master's Thesis}
+\thesisdegree       {Master of Science}
+\thesisauthor       {Your Name}
+\thesismatriculation{000000}
+\thesisexaminer     {First Examiner}
+\thesissecondexaminer{Second Examiner}
+\thesissupervisor   {Your Supervisor}
+\thesisdate         {\today}
+
+%  Defaults are Ulm University, Faculty of Engineering, Computer Science
+%  and Psychology, Institute of Media Informatics. Override if you are
+%  somewhere else:
+% \thesisuniversity {Your University}
+% \thesisfaculty    {Your Faculty}
+% \thesisinstitute  {Your Institute}
+
+% ---------------------------------------------------------------------
+%  Your own macros
+% ---------------------------------------------------------------------
+%  Put abbreviations you use constantly here, so that renaming a concept
+%  is one edit rather than forty.
+
+\newcommand{\systemname}{ProtoSys}
+
+% =====================================================================
+
+\begin{document}
+
+\frontmatter
+\maketitlepage
+
+\input{frontmatter/abstract-en}
+\input{frontmatter/abstract-de}
+\input{frontmatter/acknowledgements}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+
+\input{chapters/01-introduction}
+\input{chapters/02-related-work}
+\input{chapters/03-method}
+\input{chapters/04-results}
+\input{chapters/05-discussion}
+\input{chapters/06-conclusion}
+
+\appendix
+\input{backmatter/appendix}
+
+\backmatter
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+%  Most German examination offices want the declaration as the last page.
+%  Check yours: some ask for it directly after the title page.
+\input{backmatter/declaration}
+
+\end{document}

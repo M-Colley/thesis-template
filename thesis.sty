@@ -1,0 +1,188 @@
+% =====================================================================
+%  thesis.sty -- layout, title page and house style for the thesis
+% =====================================================================
+%
+%  You do not have to read this file to write your thesis. It exists so
+%  that main.tex stays short enough to understand in one sitting.
+%
+%  What it gives you:
+%
+%    \maketitlepage      the title page, built from the fields set in main.tex
+%    \stub{...}          a placeholder that refuses to appear in the final PDF
+%    \Description{...}   alt text for a figure (see docs/WRITING-GUIDE.md)
+%    \autoref{...}       cross-references that name themselves
+%
+%  Options:  [draft]  stubs are printed (the default)
+%            [final]  a leftover stub stops the compilation
+%
+% =====================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis}[2026/08/28 v1.0 thesis layout and house style]
+
+\newif\ifthesis@draft
+\thesis@drafttrue
+\DeclareOption{draft}{\thesis@drafttrue}
+\DeclareOption{final}{\thesis@draftfalse}
+\ProcessOptions\relax
+
+% --------------------------------------------------------------------
+%  Packages
+% --------------------------------------------------------------------
+%  Deliberately few. Every package you add is a package that can break on
+%  the night before the deadline, and one that ACM's production pipeline
+%  may not accept if this thesis later becomes a paper.
+
+\RequirePackage[T1]{fontenc}          % proper hyphenation of accented words
+\RequirePackage{lmodern}
+\RequirePackage[main=english,ngerman]{babel}
+\RequirePackage{microtype}            % the single biggest typographic win
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}             % \toprule / \midrule / \bottomrule
+\RequirePackage{tabularx}
+\RequirePackage{amsmath}
+\RequirePackage{siunitx}              % \SI{95}{\percent}, aligned decimals
+\RequirePackage{csquotes}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[hidelinks]{hyperref}  % hidelinks: no coloured boxes in print
+
+%  A wider left margin leaves room for the binding. If you switch main.tex
+%  to twoside, replace left/right with inner=3.5cm, outer=2.5cm.
+\RequirePackage[a4paper,left=3.5cm,right=2.5cm,top=3cm,bottom=3cm]{geometry}
+\RequirePackage[font=small,labelfont=bf]{caption}
+
+% --------------------------------------------------------------------
+%  Cross-reference names
+% --------------------------------------------------------------------
+%  \autoref supplies the word itself, so a table that becomes a figure
+%  cannot keep announcing itself as a table. hyperref knows the names for
+%  the standard classes; KOMA's \chapter needs telling.
+
+\providecommand{\chapterautorefname}{Chapter}
+\providecommand{\sectionautorefname}{Section}
+\providecommand{\subsectionautorefname}{Section}
+\providecommand{\subsubsectionautorefname}{Section}
+\providecommand{\figureautorefname}{Figure}
+\providecommand{\tableautorefname}{Table}
+\providecommand{\equationautorefname}{Equation}
+
+% --------------------------------------------------------------------
+%  Alt text
+% --------------------------------------------------------------------
+%  \Description does nothing here, on purpose. It is the command the ACM
+%  template requires for every figure, and writing it now means the text
+%  travels with the figure when a chapter of this thesis turns into a
+%  paper. Writing it later means writing it twice.
+
+\providecommand{\Description}[1]{}
+
+% --------------------------------------------------------------------
+%  Stubs
+% --------------------------------------------------------------------
+%  A stub is a note to yourself that cannot survive to the printed copy.
+%  In a draft it prints as an indented, italic paragraph so you can see
+%  what is still missing. In the final version it is an error.
+%
+%  Count what is left:  make progress
+
+\newcommand{\stub}[1]{%
+  \ifthesis@draft
+    \begingroup
+      \par\smallskip\noindent
+      \begin{list}{}{%
+        \setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}%
+        \setlength{\topsep}{0pt}\setlength{\parsep}{0pt}}%
+        \item[]\small\itshape\color{black!62}%
+        \textbf{[to write]}\hspace{0.4em}#1%
+      \end{list}%
+      \par\smallskip
+    \endgroup
+  \else
+    \PackageError{thesis}{%
+      A \protect\stub{} is still in the document\MessageBreak
+      and the package was loaded with the [final] option%
+    }{Write the missing text, then remove the \protect\stub{} around it.}%
+  \fi}
+
+% --------------------------------------------------------------------
+%  Title page
+% --------------------------------------------------------------------
+%  Every field has a default so that the document compiles before you have
+%  filled anything in. Set them in main.tex.
+
+\newcommand{\thesis@university}{Ulm University}
+\newcommand{\thesis@faculty}{Faculty of Engineering, Computer Science and Psychology}
+\newcommand{\thesis@institute}{Institute of Media Informatics}
+\newcommand{\thesis@title}{The Title of This Thesis}
+\newcommand{\thesis@type}{Master's Thesis}
+\newcommand{\thesis@degree}{Master of Science}
+\newcommand{\thesis@author}{Your Name}
+\newcommand{\thesis@matriculation}{000000}
+\newcommand{\thesis@examiner}{First Examiner}
+\newcommand{\thesis@secondexaminer}{}
+\newcommand{\thesis@supervisor}{Your Supervisor}
+\newcommand{\thesis@date}{\today}
+
+\newcommand{\thesisuniversity}[1]{\renewcommand{\thesis@university}{#1}}
+\newcommand{\thesisfaculty}[1]{\renewcommand{\thesis@faculty}{#1}}
+\newcommand{\thesisinstitute}[1]{\renewcommand{\thesis@institute}{#1}}
+\newcommand{\thesistitle}[1]{\renewcommand{\thesis@title}{#1}}
+\newcommand{\thesistype}[1]{\renewcommand{\thesis@type}{#1}}
+\newcommand{\thesisdegree}[1]{\renewcommand{\thesis@degree}{#1}}
+\newcommand{\thesisauthor}[1]{\renewcommand{\thesis@author}{#1}}
+\newcommand{\thesismatriculation}[1]{\renewcommand{\thesis@matriculation}{#1}}
+\newcommand{\thesisexaminer}[1]{\renewcommand{\thesis@examiner}{#1}}
+\newcommand{\thesissecondexaminer}[1]{\renewcommand{\thesis@secondexaminer}{#1}}
+\newcommand{\thesissupervisor}[1]{\renewcommand{\thesis@supervisor}{#1}}
+\newcommand{\thesisdate}[1]{\renewcommand{\thesis@date}{#1}}
+
+\newcommand{\thesis@row}[2]{%
+  \textbf{#1}\hspace{0.6em}\ignorespaces #2\par\smallskip}
+
+\newcommand{\maketitlepage}{%
+  \begin{titlepage}
+    \centering
+    {\large\scshape \thesis@university \par}
+    \smallskip
+    {\small \thesis@faculty \par}
+    {\small \thesis@institute \par}
+    \vfill
+    {\Huge\bfseries \thesis@title \par}
+    \vskip 1.5em
+    {\large \thesis@type \ at \thesis@university \par}
+    \vskip 0.5em
+    {\normalsize in partial fulfillment of the requirements
+      for the degree of \thesis@degree \par}
+    \vfill
+    \begin{minipage}{0.8\textwidth}
+      \thesis@row{Submitted by}{\thesis@author\ (\thesis@matriculation)}
+      \thesis@row{Examiner}{\thesis@examiner}
+      \ifx\thesis@secondexaminer\empty\else
+        \thesis@row{Second examiner}{\thesis@secondexaminer}
+      \fi
+      \thesis@row{Supervisor}{\thesis@supervisor}
+      \thesis@row{Submitted on}{\thesis@date}
+    \end{minipage}
+    \vfill
+  \end{titlepage}}
+
+% --------------------------------------------------------------------
+%  Small conveniences
+% --------------------------------------------------------------------
+
+%  scrbook has no abstract environment. This one is deliberately the same
+%  name the ACM template uses, so the text moves across unchanged on the
+%  day a chapter of this thesis becomes a paper.
+\newenvironment{abstract}
+  {\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}}
+  {\clearpage}
+
+%  A note on the headings in the chapters: they are plain \chapter and
+%  \section, written out, rather than a convenience macro of our own.
+%  mechcheck reads your source rather than the compiled result, so a
+%  heading hidden inside a custom command is a heading it cannot see --
+%  and half the structural checks go quiet without saying so.
+
+\endinput

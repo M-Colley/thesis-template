@@ -1,0 +1,17 @@
+# Keep line endings the same everywhere. A thesis gets edited on Windows, on
+# macOS and in Overleaf, often in the same week, and a file that changes its
+# line endings on every checkout produces diffs where nothing was written.
+* text=auto eol=lf
+
+# Binary: never touch these.
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.zip  binary
+*.ttf  binary
+*.otf  binary
+
+# A shell script with CRLF line endings does not run on Linux, and the
+# error it gives says nothing useful about why.
+*.sh text eol=lf

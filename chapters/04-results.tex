@@ -1,0 +1,49 @@
+\chapter{Results}
+\label{chap:results}
+
+\stub{Say what this chapter reports and in what order, and say nothing
+about what it means. Results and interpretation are separated on purpose:
+a reader must be able to disagree with your reading of the data while
+still trusting the data.}
+
+\section{Descriptive Results}
+\label{sec:descriptive-results}
+
+\stub{Report the numbers before the tests: means, standard deviations,
+counts. Every figure and every table is discussed in the running text, and
+the sentence that discusses it says what the reader should take from it
+rather than restating the caption. \autoref{fig:response-time} is the
+example this template ships with.}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/example-plot}
+  \caption{Mean response time per trial for the two conditions, with 95\%
+  confidence intervals.}
+  \label{fig:response-time}
+  \Description{A line chart with two series over five trials. The solid
+  line with circular markers is the baseline condition; the dashed line
+  with square markers is the prototype. The prototype line lies below the
+  baseline at every trial, and the distance between the two grows after
+  the third trial.}
+\end{figure}
+
+\stub{Note three things about the figure above. Its label comes directly
+after its caption, because a label placed before the caption silently
+numbers itself from whatever came earlier. It carries a
+\texttt{\textbackslash Description} with the alt text a screen-reader user
+hears, which the ACM template
+requires and which is far easier to write now than a year from now. And it
+distinguishes the two lines by shape as well as by color, so that the
+figure survives being printed in grayscale.}
+
+\section{Inferential Results}
+\label{sec:inferential-results}
+
+\stub{Report every test in full, in the order the research questions were
+asked. A complete report looks like this: F(2, 46) = 4.71, p = .014,
+partial eta squared = .17. The degrees of freedom make the test
+interpretable, the exact p value says more than a threshold does, and the
+effect size answers the question that a p value cannot, which is whether
+the difference is large enough to matter. Report the tests that came out
+null in exactly the same detail as the ones that did not.}

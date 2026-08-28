@@ -1,0 +1,35 @@
+# Build products
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# mechcheck output
+mechcheck-report.*
+mechcheck.sarif
+
+# Deliberately NOT ignored: *.pdf
+#
+# The usual LaTeX .gitignore ignores every PDF, which also silently drops
+# figures/*.pdf -- and a figure that is not in the repository compiles to
+# a black box on Overleaf and stops the build in CI. The compiled thesis
+# is kept out by the build/ line above instead.
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Built by "make overleaf-zip"
+overleaf-upload.zip
